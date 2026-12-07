@@ -21,6 +21,12 @@ export interface Producto {
   images: string[]
 }
 
+/** Proyección ligera necesaria para las tarjetas y el botón de agregar del catálogo. */
+export type ProductoCatalogo = Pick<
+  Producto,
+  'id' | 'title' | 'category' | 'price' | 'rating' | 'stock' | 'thumbnail'
+>
+
 /**
  * Respuesta paginada de DummyJSON.
  * - `total`: cuántos elementos hay en total para la consulta.
@@ -36,6 +42,9 @@ export interface RespuestaPaginada<T> {
 
 /** Atajo para la respuesta de los endpoints de productos. */
 export type RespuestaProductos = RespuestaPaginada<Producto>
+
+/** Respuesta reducida del listado; el detalle sigue usando el producto completo. */
+export type RespuestaCatalogo = RespuestaPaginada<ProductoCatalogo>
 
 /** Colecciones de la tienda (menú principal y filtro "Colección"). */
 export type ColeccionId = 'accesorios' | 'smartphones' | 'portatiles' | 'tablets' | 'todo'

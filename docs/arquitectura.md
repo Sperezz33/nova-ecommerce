@@ -89,6 +89,11 @@ una respuesta con otra clave, no se muestra.
 `skip = (pagina - 1) * limit`. `total` viene en la respuesta y define
 `totalPaginas = ceil(total / limit)`.
 
+El listado pide solo `id,title,category,price,rating,stock,thumbnail`, los
+campos que usan la tarjeta y el botón de bolsa. La ficha de producto conserva
+su petición completa al abrir `/producto/:id`; reducir el catálogo no elimina
+la descripción, la galería ni otros datos del detalle.
+
 DummyJSON no combina búsqueda y categoría ni filtra por precio. Por eso, en esos
 casos, `obtenerProductos` pide la lista completa y devuelve **la misma forma**
 `{ products, total, skip, limit }`. Ni el hook ni la vista notan la diferencia.

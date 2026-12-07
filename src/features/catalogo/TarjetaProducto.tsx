@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import type { Producto } from '../../types/producto'
+import type { ProductoCatalogo } from '../../types/producto'
 import { formatearPrecio } from '../../components/formato'
 import { nombreCategoria } from './colecciones'
 import './tarjeta.css'
@@ -9,7 +9,7 @@ import './tarjeta.css'
 const CALIFICACION_FAVORITO = 4.5
 
 interface Props {
-  producto: Producto
+  producto: ProductoCatalogo
   /**
    * Espacio junto al precio para botones de otros grupos
    * (grupo 2: Agregar a la bolsa).

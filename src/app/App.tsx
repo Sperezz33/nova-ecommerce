@@ -60,22 +60,22 @@ export default function App() {
           <main id="inicio" className="contenedor">
             {/* Grupo 4: cada URL decide qué vista se dibuja; la cabecera y el pie quedan fijos. */}
             <Suspense fallback={<p className="aviso" role="status">Cargando vista…</p>}>
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <>
-                    <Destacados alElegir={control.mostrarColeccion} />
-                    <Catalogo control={control} />
-                  </>
-                }
-              />
-              <Route path="/producto/:id" element={<DetalleProducto />} />
-              <Route path="/pago" element={<Checkout />} />
-              <Route path="/favoritos" element={<Favoritos />} />
-              <Route path="/cuenta" element={<VistaCuenta />} />
-              <Route path="/mediciones" element={<RegistroMediciones />} />
-            </Routes>
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    <>
+                      <Destacados alElegir={control.mostrarColeccion} />
+                      <Catalogo control={control} />
+                    </>
+                  }
+                />
+                <Route path="/producto/:id" element={<DetalleProducto />} />
+                <Route path="/pago" element={<Checkout />} />
+                <Route path="/favoritos" element={<Favoritos />} />
+                <Route path="/cuenta" element={<VistaCuenta />} />
+                <Route path="/mediciones" element={<RegistroMediciones />} />
+              </Routes>
             </Suspense>
           </main>
 

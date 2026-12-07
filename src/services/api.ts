@@ -1,5 +1,10 @@
 import { categoriaDe } from '../features/catalogo/colecciones'
-import type { ConsultaCatalogo, OrdenCatalogo, Producto, RespuestaProductos } from '../types/producto'
+import type {
+  ConsultaCatalogo,
+  OrdenCatalogo,
+  ProductoCatalogo,
+  RespuestaCatalogo,
+} from '../types/producto'
 
 /** Base de la API educativa. Todos los servicios parten de aquí. */
 export const API_BASE_URL = 'https://dummyjson.com'
@@ -66,9 +71,8 @@ export async function enviarJson<T>(ruta: string, cuerpo: unknown): Promise<T> {
   return (await respuesta.json()) as T
 }
 
-/** Campos que necesita el catálogo; reduce el tamaño de la respuesta. */
-const CAMPOS_CATALOGO =
-  'id,title,description,category,price,discountPercentage,rating,stock,brand,thumbnail,images'
+/** Campos usados por la tarjeta y el carrito; el detalle pide el resto al abrirse. */
+const CAMPOS_CATALOGO = 'id,title,category,price,rating,stock,thumbnail'
 
 const ORDEN_API: Record<OrdenCatalogo, Parametros> = {
   original: {},
@@ -91,7 +95,7 @@ const ORDEN_API: Record<OrdenCatalogo, Parametros> = {
 export async function obtenerProductos(
   { termino, coleccion, orden, precioMaximo, pagina, porPagina }: ConsultaCatalogo,
   signal?: AbortSignal,
-): Promise<RespuestaProductos> {
+): Promise<RespuestaCatalogo> {
   const texto = termino.trim()
   const categoria = categoriaDe(coleccion)
   const skip = (pagina - 1) * porPagina
@@ -109,12 +113,12 @@ export async function obtenerProductos(
 
   if (!filtrarAqui) {
     // Paginación del servidor: solo viajan los productos de esta página.
-    return pedirJson<RespuestaProductos>(ruta, { ...base, limit: porPagina, skip }, signal)
+    return pedirJson<RespuestaCatalogo>(ruta, { ...base, limit: porPagina, skip }, signal)
   }
 
-  const todo = await pedirJson<RespuestaProductos>(ruta, { ...base, limit: 0 }, signal)
+  const todo = await pedirJson<RespuestaCatalogo>(ruta, { ...base, limit: 0 }, signal)
   const filtrados = todo.products.filter(
-    (p: Producto) =>
+    (p: ProductoCatalogo) =>
       (!texto || !categoria || p.category === categoria) &&
       (precioMaximo === null || p.price <= precioMaximo),
   )
