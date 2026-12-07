@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import { Cabecera } from '../components/Cabecera'
 import { PiePagina } from '../components/PiePagina'
 import { useIrAlCatalogo } from '../components/useIrAlCatalogo'
@@ -31,6 +31,7 @@ export default function App() {
   const control = useFiltrosCatalogo()
   // Grupo 4: el buscador lleva al catálogo desde cualquier ruta (en /pago no existe #catalogo).
   const irAlCatalogo = useIrAlCatalogo()
+  const { pathname } = useLocation()
 
   return (
     // Grupo 2: el carrito envuelve todas las vistas (cabecera, catálogo y checkout).
@@ -49,6 +50,13 @@ export default function App() {
                 <BotonCuenta />
               </>
             }
+            termino={control.texto}
+            alEscribir={(termino) => {
+              control.escribirEnTienda(termino)
+              // En otra página (/producto/15…) hay que volver a "/" para ver resultados.
+              // En "/" no bajamos en cada tecla: eso queda para el Enter.
+              if (pathname !== '/') irAlCatalogo()
+            }}
             alBuscar={(termino) => {
               control.buscarEnTienda(termino)
               irAlCatalogo()

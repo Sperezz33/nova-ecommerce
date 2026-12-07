@@ -63,6 +63,12 @@ export function useFiltrosCatalogo() {
       setTexto(termino)
       setFiltros((f) => ({ ...f, termino: termino.trim(), coleccion: 'todo', pagina: 1 }))
     },
+    /** Buscador de la cabecera, mientras se escribe: busca en toda la tienda. */
+    escribirEnTienda: (termino: string) => {
+      setTexto(termino)
+      // Si ya está en "todo", devuelve el mismo objeto y React no vuelve a dibujar.
+      setFiltros((f) => (f.coleccion === 'todo' ? f : { ...f, coleccion: 'todo', pagina: 1 }))
+    },
     cambiarColeccion: (coleccion: ColeccionId) =>
       setFiltros((f) => ({ ...f, coleccion, pagina: 1 })),
     /** Banners de portada: colección y, opcionalmente, un término. */

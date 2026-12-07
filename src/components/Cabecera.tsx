@@ -1,19 +1,19 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { Logo } from './Logo'
 import { IconoLupa } from './IconoLupa'
 
 interface Props {
-  /** Se llama al enviar el buscador de la cabecera. */
+  /** Texto del buscador (lo comparte con la barra del catálogo). */
+  termino: string
+  /** Se llama en cada tecla. */
+  alEscribir: (termino: string) => void
+  /** Se llama al dar Enter. */
   alBuscar: (termino: string) => void
-  /** Menú de colecciones (u otra navegación) bajo la cabecera. */
   children?: ReactNode
-  /** Botones a la derecha de la cabecera (grupo 2: bolsa; grupo 5: cuenta). */
   acciones?: ReactNode
 }
 
-export function Cabecera({ alBuscar, children, acciones }: Props) {
-  const [termino, setTermino] = useState('')
-
+export function Cabecera({ termino, alEscribir, alBuscar, children, acciones }: Props) {
   const enviar = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault()
     alBuscar(termino)
@@ -39,7 +39,7 @@ export function Cabecera({ alBuscar, children, acciones }: Props) {
             aria-label="Buscar en la tienda"
             placeholder="Busca un producto, una marca…"
             value={termino}
-            onChange={(e) => setTermino(e.target.value)}
+            onChange={(e) => alEscribir(e.target.value)}
           />
         </form>
         <div className="cabecera__acciones">{acciones}</div>
